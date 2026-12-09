@@ -1,0 +1,493 @@
+/* Kadara Events — Localized Nigerian Event Planner Additions
+   Preserves 100% of main.css layout, variables, and Webflow IX2 styling */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Fix 100vw scrollbar overflow and CSS grid track blowout without breaking position: sticky */
+.kd-page-wrapper,
+.kd-main-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.kd-section-header,
+.kd-section-home-about,
+.kd-section-home-features-list,
+.kd-section-home-gallery,
+.kd-section-home-video,
+.kd-section-events,
+.kd-section-testimonials,
+.kd-section-home-contact-form,
+.kd-footer-component {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.kd-home-gallery-component,
+.kd-home-gallery-content-right,
+.kd-home-gallery-images-layout,
+.kd-home-video-content,
+.kd-testimonials-header,
+.kd-testimonials-grid,
+.kd-testimonial-card,
+.kd-footer-top-wrapper,
+.kd-footer-right-wrapper,
+.kd-footer-form-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kd-home-video-content {
+  width: 100%;
+}
+
+.kd-navbar-component {
+  max-width: 90%;
+}
+
+.kd-heading-style-h1,
+.kd-heading-style-h2,
+.kd-heading-style-h3 {
+  text-wrap: balance;
+}
+
+/* Ensure crisp legibility inside the dark emerald consultation drawer */
+.kd-form-input.color-white {
+  color: var(--urban-white);
+}
+
+.kd-form-input.color-white::placeholder,
+.kd-form-text-area.color-white::placeholder {
+  color: rgba(250, 250, 250, 0.7);
+}
+
+.kd-form-select-input.color-white option {
+  background-color: var(--urban-green);
+  color: var(--urban-white);
+}
+
+.kd-form-input:focus-visible,
+.kd-form-select-input:focus-visible,
+.kd-form-text-area:focus-visible,
+.kd-button:focus-visible,
+.kd-button-secondary:focus-visible,
+.kd-button-secondary-small:focus-visible,
+.kd-navbar-link:focus-visible,
+.kd-whatsapp-float:focus-visible {
+  outline: 2px solid var(--urban-white);
+  outline-offset: 2px;
+}
+
+/* Fallback surface behind photography (kept strictly on pure-image containers/elements) */
+.kd-header-image-wrapper,
+.kd-home-about-image-wrapper,
+.kd-home-about-image-wrapper-left,
+.kd-home-about-image-wrapper-right,
+.kd-home-features-list-image-wrapper,
+.kd-home-gallery-image-wrapper,
+.kd-home-contact-form-image-wrapper,
+.kd-header-image1,
+.kd-events-image2 {
+  background-color: #24332c;
+}
+
+.events-image-wrapper1,
+.events-image-wrapper2 {
+  background-color: transparent;
+}
+
+.kd-event-text-holder {
+  padding-top: 0.75rem;
+}
+
+.kd-events-text {
+  color: var(--urban-green);
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+
+/* Navbar single-line brand + links stability */
+.kd-navbar-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kd-navbar-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.kd-navbar-logo-svg {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+/* Service pricing line — clean unboxed tabular metadata */
+.kd-service-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--urban-green);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.kd-service-meta-sep {
+  opacity: 0.45;
+  font-weight: 400;
+}
+
+/* Atmospheric editorial showcase replacing foreign restaurant video */
+.kd-home-video-photo-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1c2822;
+}
+
+.kd-home-video-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  animation: kdSlowDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.kd-home-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 31, 26, 0.45) 0%,
+    rgba(20, 31, 26, 0.58) 55%,
+    rgba(20, 31, 26, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes kdSlowDrift {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kd-home-video-photo {
+    animation: none;
+    transform: scale(1);
+  }
+}
+
+/* Client Testimonials & Social Proof Section */
+.kd-section-testimonials {
+  background-color: var(--urban-green);
+  color: var(--urban-white);
+}
+
+.kd-testimonials-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: end;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(250, 250, 250, 0.18);
+  margin-bottom: 3.5rem;
+}
+
+.kd-testimonials-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.kd-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kd-stat-value {
+  font-family: var(--heading);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--urban-white);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.kd-stat-label {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(250, 250, 250, 0.78);
+  line-height: 1.4;
+}
+
+.kd-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.kd-testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.25rem;
+  border: 1px solid rgba(250, 250, 250, 0.18);
+  border-radius: 8px;
+  background-color: rgba(250, 250, 250, 0.04);
+}
+
+.kd-testimonial-quote {
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: rgba(250, 250, 250, 0.94);
+  margin: 0;
+}
+
+.kd-testimonial-author {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(250, 250, 250, 0.14);
+}
+
+.kd-testimonial-name {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--urban-white);
+  letter-spacing: 0.4px;
+  margin: 0 0 0.25rem 0;
+}
+
+.kd-testimonial-meta {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(250, 250, 250, 0.75);
+  line-height: 1.45;
+}
+
+/* Success feedback styling inside forms */
+.kd-form-message-success {
+  background-color: rgba(250, 250, 250, 0.1);
+  border: 1px solid rgba(250, 250, 250, 0.3);
+  border-radius: 8px;
+  color: var(--urban-white);
+}
+
+.kd-footer-form-block .kd-form-message-success {
+  background-color: rgba(51, 72, 62, 0.08);
+  border: 1px solid rgba(51, 72, 62, 0.25);
+  color: var(--urban-green);
+  padding: 1.25rem;
+}
+
+.kd-success-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Footer brand wordmark SVG */
+.kd-footer-wordmark-svg {
+  width: 100%;
+  max-width: 1270px;
+  height: auto;
+  display: block;
+}
+
+/* Floating WhatsApp Concierge Button (Bottom Right) */
+.kd-whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.15rem 0.75rem 0.85rem;
+  border-radius: 999px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--body-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 10px 28px rgba(17, 29, 23, 0.28);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.kd-whatsapp-float:hover {
+  background-color: #1ebe5b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(17, 29, 23, 0.34);
+}
+
+.kd-whatsapp-float:active {
+  transform: translateY(0);
+}
+
+.kd-whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.kd-whatsapp-float-label {
+  white-space: nowrap;
+}
+
+/* Responsive adjustments for Mobile/Tablet Padding, Testimonials & Floating WhatsApp */
+@media screen and (max-width: 991px) {
+  .kd-padding-global {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .kd-home-gallery-content-left {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .kd-heading-style-h1.is-big {
+    font-size: 4rem;
+    line-height: 0.95;
+  }
+
+  .kd-testimonials-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .kd-testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .kd-padding-global {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-home-gallery-content-left {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-heading-style-h1.is-big {
+    font-size: 3rem;
+    line-height: 0.95;
+  }
+
+  .events-content-right {
+    max-width: 100%;
+  }
+
+  .event-image-group {
+    grid-template-columns: 1fr;
+    grid-row-gap: 2rem;
+  }
+
+  .events-image-wrapper1 {
+    margin-top: 0;
+  }
+
+  .kd-events-image2 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .kd-home-video-card {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-testimonials-stats {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .kd-testimonial-card {
+    padding: 1.5rem;
+  }
+
+  .kd-whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    padding: 0.85rem;
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+  }
+
+  .kd-whatsapp-float-label {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .kd-padding-global {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-heading-style-h1.is-big {
+    font-size: 2.5rem;
+    line-height: 0.98;
+  }
+
+  .kd-home-gallery-content-left {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-home-video-card {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .kd-reserve-table-content-wrapper {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
